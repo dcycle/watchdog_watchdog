@@ -4,6 +4,7 @@ namespace Drupal\watchdog_watchdog\WWatchdogPlugin;
 
 use Drupal\Component\Plugin\PluginBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\watchdog_watchdog\WWatchdogEvent\WWatchdogEventInterface;
 
 /**
@@ -13,6 +14,8 @@ use Drupal\watchdog_watchdog\WWatchdogEvent\WWatchdogEventInterface;
  * @see \Drupal\watchdog_watchdog\WWatchdogPlugin\WWatchdogPluginInterface
  */
 abstract class WWatchdogPluginBase extends PluginBase implements WWatchdogPluginInterface {
+
+  use StringTranslationTrait;
 
   /**
    * {@inheritdoc}

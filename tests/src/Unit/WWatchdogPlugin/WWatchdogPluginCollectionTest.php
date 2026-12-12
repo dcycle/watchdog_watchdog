@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\watchdog_watchdog\Unit\WWatchdogPlugin;
 
-use Drupal\watchdog_watchdog\WWatchdogPlugin\WWatchdogPluginCollection;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\watchdog_watchdog\WWatchdogPlugin\WWatchdogPluginCollection;
 
 /**
  * Test WWatchdogPluginCollection.
  *
  * @group watchdog_watchdog
  */
+#[Group('watchdog_watchdog')]
 class WWatchdogPluginCollectionTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class WWatchdogPluginCollectionTest extends TestCase {
    * @cover ::pluginDefinitions
    * @dataProvider providerPluginDefinitions
    */
+  #[DataProvider('providerPluginDefinitions')]
   public function testPluginDefinitions(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(WWatchdogPluginCollection::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'pluginManager',
       ])
       ->disableOriginalConstructor()
@@ -62,7 +66,7 @@ class WWatchdogPluginCollectionTest extends TestCase {
   /**
    * Provider for testPluginDefinitions().
    */
-  public function providerPluginDefinitions() {
+  public static function providerPluginDefinitions() {
     return [
       [
         'message' => 'Already sorted',
@@ -118,10 +122,11 @@ class WWatchdogPluginCollectionTest extends TestCase {
    * @cover ::plugins
    * @dataProvider providerPlugins
    */
+  #[DataProvider('providerPlugins')]
   public function testPlugins(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(WWatchdogPluginCollection::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'pluginDefinitions',
         'pluginManager',
       ])
@@ -162,7 +167,7 @@ class WWatchdogPluginCollectionTest extends TestCase {
   /**
    * Provider for testPlugins().
    */
-  public function providerPlugins() {
+  public static function providerPlugins() {
     return [
       [
         'message' => 'Plugins exist',

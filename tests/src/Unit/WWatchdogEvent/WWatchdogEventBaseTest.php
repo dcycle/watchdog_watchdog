@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\watchdog_watchdog\Unit\WWatchdogEvent;
 
-use Drupal\watchdog_watchdog\WWatchdogEvent\WWatchdogEventBase;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\watchdog_watchdog\WWatchdogEvent\WWatchdogEventBase;
 
 /**
  * Test WWatchdogEventBase.
  *
  * @group watchdog_watchdog
  */
+#[Group('watchdog_watchdog')]
 class WWatchdogEventBaseTest extends TestCase {
 
   /**
@@ -17,9 +19,9 @@ class WWatchdogEventBaseTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(WWatchdogEventBase::class)
-      ->setMethods([])
+      ->onlyMethods([])
       ->disableOriginalConstructor()
-      ->getMockForAbstractClass();
+      ->getMock();
 
     $this->assertTrue(is_object($object));
   }

@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\watchdog_watchdog\Unit\Annotation;
 
-use Drupal\watchdog_watchdog\Annotation\WWatchdogPluginAnnotation;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\watchdog_watchdog\Annotation\WWatchdogPluginAnnotation;
 
 /**
  * Test WWatchdogPluginAnnotation.
  *
  * @group watchdog_watchdog
  */
+#[Group('watchdog_watchdog')]
 class WWatchdogPluginAnnotationTest extends TestCase {
 
   /**
@@ -18,7 +20,7 @@ class WWatchdogPluginAnnotationTest extends TestCase {
   public function testSmoke() {
     $object = $this->getMockBuilder(WWatchdogPluginAnnotation::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
