@@ -4,6 +4,9 @@ namespace Drupal\watchdog_watchdog\Attribute;
 
 use Drupal\Component\Plugin\Attribute\Plugin;
 
+/**
+ * Defines a Watchdog Plugin attribute.
+ */
 #[\Attribute(\Attribute::TARGET_CLASS)]
 class WWatchdogPluginAttribute extends Plugin {
 

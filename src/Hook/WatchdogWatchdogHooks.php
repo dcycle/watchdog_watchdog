@@ -28,7 +28,7 @@ class WatchdogWatchdogHooks {
   public function formSystemLoggingSettingsAlter(
     array &$form,
     FormStateInterface $form_state,
-    $form_id
+    $form_id,
   ): void {
     $this->watchdogAdminForm->alter($form, $form_state);
   }
