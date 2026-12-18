@@ -281,19 +281,4 @@ class WWatchdogEventBase implements WWatchdogEventInterface {
     return $return;
   }
 
-  /**
-   * Translates a string.
-   *
-   * @param string $string
-   *   The string to translate.
-   * @param array $args
-   *   Replacement arguments.
-   *
-   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
-   *   The translated string.
-   */
-  protected function t($string, array $args = []) {
-    return new \Drupal\Core\StringTranslation\TranslatableMarkup($string, $args);
-  }
-
 }

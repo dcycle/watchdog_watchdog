@@ -4,20 +4,15 @@ namespace Drupal\watchdog_watchdog\WWatchdogPlugin;
 
 use Drupal\Component\Plugin\PluginBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\watchdog_watchdog\WWatchdogEvent\WWatchdogEventInterface;
 
 /**
- * Base class for Watchdog Watchdog plugins.
+ * A base class to help developers implement WWatchdogPlugin objects.
+ *
+ * @see \Drupal\watchdog_watchdog\Annotation\WWatchdogPluginAnnotation
+ * @see \Drupal\watchdog_watchdog\WWatchdogPlugin\WWatchdogPluginInterface
  */
 abstract class WWatchdogPluginBase extends PluginBase implements WWatchdogPluginInterface {
-
-  /**
-   * The string translation service.
-   *
-   * @var \Drupal\Core\StringTranslation\TranslationInterface
-   */
-  protected $stringTranslation;
 
   /**
    * {@inheritdoc}
@@ -43,20 +38,5 @@ abstract class WWatchdogPluginBase extends PluginBase implements WWatchdogPlugin
    * {@inheritdoc}
    */
   public function triggersError(WWatchdogEventInterface $event, bool &$opinion) {}
-
-  /**
-   * Translates a string.
-   *
-   * @param string $string
-   *   The string to translate.
-   * @param array $args
-   *   Replacement arguments.
-   *
-   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
-   *   The translated string.
-   */
-  protected function t($string, array $args = []) {
-    return new \Drupal\Core\StringTranslation\TranslatableMarkup($string, $args);
-  }
 
 }

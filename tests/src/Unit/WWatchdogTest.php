@@ -34,17 +34,17 @@ class WWatchdogTest extends WWatchdogTestBase {
       ->getMock();
 
     $object->method('stateGetBool')
-    ->willReturnCallback(function (string $state_var, bool $default) use ($trip) : bool {
+      ->willReturnCallback(function (string $state_var, bool $default) use ($trip) : bool {
 
-      if ($state_var != 'watchdog_watchdog_tripped') {
-        throw new \Exception('State var watchdog_watchdog_tripped expected');
-      }
-      if ($default) {
-        throw new \Exception('Default must be true');
-      }
-      return $trip;
+        if ($state_var != 'watchdog_watchdog_tripped') {
+          throw new \Exception('State var watchdog_watchdog_tripped expected');
+        }
+        if ($default) {
+          throw new \Exception('Default must be true');
+        }
+        return $trip;
 
-    });
+      });
 
     $output = $object->tripped();
 
