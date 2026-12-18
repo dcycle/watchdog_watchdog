@@ -4,8 +4,6 @@ namespace Drupal\Tests\watchdog_watchdog\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\TestCase;
-use Drupal\watchdog_watchdog\WWatchdog;
 
 /**
  * Test WWatchdog.
@@ -37,14 +35,16 @@ class WWatchdogTest extends WWatchdogTestBase {
 
     $object->method('stateGetBool')
     ->willReturnCallback(function (string $state_var, bool $default) use ($trip) : bool {
-        if ($state_var != 'watchdog_watchdog_tripped') {
-          throw new \Exception('State var watchdog_watchdog_tripped expected');
-        }
-        if ($default) {
-          throw new \Exception('Default must be true');
-        }
-        return $trip;
-      });
+
+      if ($state_var != 'watchdog_watchdog_tripped') {
+        throw new \Exception('State var watchdog_watchdog_tripped expected');
+      }
+      if ($default) {
+        throw new \Exception('Default must be true');
+      }
+      return $trip;
+
+    });
 
     $output = $object->tripped();
 

@@ -72,7 +72,7 @@ else {
     /**
      * {@inheritdoc}
      */
-    public function log($level, $message, array $context = []) {
+    public function log($level, $message, array $context = []): void {
       $this->logCommonD9andD10($level, $message, $context);
     }
 

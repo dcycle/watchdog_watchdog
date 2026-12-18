@@ -36,3 +36,6 @@ services:
     class: Drupal\watchdog_watchdog\WWatchdogAdminForm\WWatchdogAdminForm
     arguments:
       - '@watchdog_watchdog'
+  Drupal\watchdog_watchdog\Hook\WatchdogWatchdogHooks:
+    class: Drupal\watchdog_watchdog\Hook\WatchdogWatchdogHooks
+    autowire: true

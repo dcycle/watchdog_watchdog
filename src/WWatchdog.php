@@ -15,7 +15,7 @@ use Drupal\watchdog_watchdog\WWatchdogPlugin\WWatchdogPluginCollection;
  */
 class WWatchdog {
 
-  use StringTranslationTrait;
+  use \Drupal\Core\StringTranslation\StringTranslationTrait;
   use DependencyInjectionTrait;
 
   /**
@@ -209,6 +209,21 @@ class WWatchdog {
    */
   public function tripped() : bool {
     return $this->stateGetBool('watchdog_watchdog_tripped', FALSE);
+  }
+
+  /**
+   * Translates a string.
+   *
+   * @param string $string
+   *   The string to translate.
+   * @param array $args
+   *   Replacement arguments.
+   *
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
+   *   The translated string.
+   */
+  protected function t($string, array $args = []) {
+    return new \Drupal\Core\StringTranslation\TranslatableMarkup($string, $args);
   }
 
 }

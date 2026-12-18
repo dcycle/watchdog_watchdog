@@ -20,7 +20,7 @@ class WWatchdogTestBase extends TestCase {
    *   A dummy (mock) event.
    */
   public function mockEvent() : WWatchdogEventInterface {
-    return new WWatchdogEventBase([], 0);
+    return new WWatchdogEventBase([], 0, []);
   }
 
 }

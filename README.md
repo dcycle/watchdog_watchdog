@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/watchdog_watchdog.svg?style=svg)](https://circleci.com/gh/dcycle/watchdog_watchdog)
+[![GitHub Actions](https://github.com/dcycle/watchdog_watchdog/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Watchdog Watchdog
 =====

@@ -41,10 +41,24 @@ class WWatchdogPluginCollectionTest extends TestCase {
     // @codingStandardsIgnoreStart
     $object->method('pluginManager')
       ->willReturn(new class($input) {
-        public function __construct($input) {
+        /**
+         * Plugin definitions.
+         *
+         * @var array
+         */
+        private array $input;
+
+        /**
+         * Constructs the anonymous class.
+         */
+        public function __construct(array $input) {
           $this->input = $input;
         }
-        public function getDefinitions() {
+
+        /**
+         * Returns plugin definitions.
+         */
+        public function getDefinitions(): array {
           return $this->input;
         }
       });
