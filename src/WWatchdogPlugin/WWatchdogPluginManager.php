@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\watchdog_watchdog\Annotation\WWatchdogPluginAnnotation;
+use Drupal\watchdog_watchdog\Attribute\WWatchdogPluginAttribute;
 
 /**
  * The plugin manager.
@@ -47,7 +48,11 @@ class WWatchdogPluginManager extends DefaultPluginManager {
     // The name of the annotation class that contains the plugin definition.
     $plugin_definition_annotation_name = WWatchdogPluginAnnotation::class;
 
-    parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_annotation_name);
+    // The name of the attribute class that contains the plugin definition.
+    $plugin_definition_attribute_name = WWatchdogPluginAttribute::class;
+
+    parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_attribute_name, $plugin_definition_annotation_name);
+
   }
 
 }

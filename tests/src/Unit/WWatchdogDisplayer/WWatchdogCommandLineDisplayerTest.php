@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\watchdog_watchdog\Unit\WWatchdogDisplayer;
 
-use Drupal\watchdog_watchdog\WWatchdogDisplayer\WWatchdogCommandLineDisplayer;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\watchdog_watchdog\WWatchdogDisplayer\WWatchdogCommandLineDisplayer;
 
 /**
  * Test WWatchdogCommandLineDisplayer.
  *
  * @group watchdog_watchdog
  */
+#[Group('watchdog_watchdog')]
 class WWatchdogCommandLineDisplayerTest extends TestCase {
 
   /**
@@ -17,9 +19,9 @@ class WWatchdogCommandLineDisplayerTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(WWatchdogCommandLineDisplayer::class)
-      ->setMethods([])
+      ->onlyMethods([])
       ->disableOriginalConstructor()
-      ->getMockForAbstractClass();
+      ->getMock();
 
     $this->assertTrue(is_object($object));
   }

@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\watchdog_watchdog\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\watchdog_watchdog\WWatchdog;
 
 /**
@@ -9,6 +11,7 @@ use Drupal\watchdog_watchdog\WWatchdog;
  *
  * @group watchdog_watchdog
  */
+#[Group('watchdog_watchdog')]
 class WWatchdogTest extends WWatchdogTestBase {
 
   /**
@@ -22,16 +25,18 @@ class WWatchdogTest extends WWatchdogTestBase {
    * @cover ::tripped
    * @dataProvider providerTripped
    */
+  #[DataProvider('providerTripped')]
   public function testTripped(string $message, bool $trip) {
     $object = $this->getMockBuilder(WWatchdog::class)
-      ->setMethods([
+      ->onlyMethods([
         'stateGetBool',
       ])
       ->disableOriginalConstructor()
       ->getMock();
 
     $object->method('stateGetBool')
-      ->will($this->returnCallback(function (string $state_var, bool $default) use ($trip) : bool {
+      ->willReturnCallback(function (string $state_var, bool $default) use ($trip) : bool {
+
         if ($state_var != 'watchdog_watchdog_tripped') {
           throw new \Exception('State var watchdog_watchdog_tripped expected');
         }
@@ -39,7 +44,8 @@ class WWatchdogTest extends WWatchdogTestBase {
           throw new \Exception('Default must be true');
         }
         return $trip;
-      }));
+
+      });
 
     $output = $object->tripped();
 
@@ -57,7 +63,7 @@ class WWatchdogTest extends WWatchdogTestBase {
   /**
    * Provider for testTripped().
    */
-  public function providerTripped() {
+  public static function providerTripped() {
     return [
       [
         'message' => 'Last event trip is TRUE',
