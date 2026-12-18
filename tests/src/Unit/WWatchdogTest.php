@@ -4,6 +4,7 @@ namespace Drupal\Tests\watchdog_watchdog\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Drupal\watchdog_watchdog\WWatchdog;
 
 /**
  * Test WWatchdog.
