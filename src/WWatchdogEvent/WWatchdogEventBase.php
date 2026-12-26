@@ -69,7 +69,9 @@ class WWatchdogEventBase implements WWatchdogEventInterface {
    * {@inheritdoc}
    */
   public function encode() : string {
-    return json_encode($this->toArray());
+    // Never fail because of invalid UTF-8 or unencodable values in the context,
+    // otherwise the event would be lost.
+    return json_encode($this->toArray(), JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR);
   }
 
   /**
@@ -205,7 +207,8 @@ class WWatchdogEventBase implements WWatchdogEventInterface {
       unset($modifiedContext[$key]);
     }
 
-    return $modifiedContext;
+    // Objects are stored as arrays, which cannot be used as replacements.
+    return array_map(fn($value) => is_scalar($value) ? $value : json_encode($value), $modifiedContext);
   }
 
   /**

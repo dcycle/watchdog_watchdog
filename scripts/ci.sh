@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Run tests, meant to be run on CirlceCI.
+# Run tests, meant to be run on GitHub Actions.
 #
 set -e
 

@@ -34,11 +34,13 @@ services:
     class: Drupal\watchdog_watchdog\WWatchdogExtractor\WWatchdogExtractorFactory
   watchdog_watchdog.form:
     class: Drupal\watchdog_watchdog\WWatchdogAdminForm\WWatchdogAdminForm
+    arguments:
+      - '@watchdog_watchdog'
 
   Drupal\watchdog_watchdog\WWatchdogAdminForm\WWatchdogAdminForm:
     alias: watchdog_watchdog.form
 
-  watchdog_watchdog.watchdog_watchdog_hooks:
+  Drupal\watchdog_watchdog\Hook\WatchdogWatchdogHooks:
     class: Drupal\watchdog_watchdog\Hook\WatchdogWatchdogHooks
     arguments:
       - '@watchdog_watchdog.form'

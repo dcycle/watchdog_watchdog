@@ -29,7 +29,7 @@ abstract class Expectation implements ExpectationInterface {
     if ($expectedCallingFunction = $this->expectedCallingFunction()) {
       if ($first['function'] != $expectedCallingFunction) {
         $callback('Calling function is expected to be ' . $expectedCallingFunction . ' but is ' . $first['function']);
-        die();
+        exit(1);
       }
       else {
         $callback('Calling function matches ' . $expectedCallingFunction . ' as expected.');
@@ -63,7 +63,7 @@ abstract class Expectation implements ExpectationInterface {
     }
     else {
       $callback($key . ' is ' . $requirements[$key] . ', which does not match ' . $expected . ' as expected.');
-      die();
+      exit(1);
     }
   }
 

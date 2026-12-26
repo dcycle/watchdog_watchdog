@@ -2,6 +2,7 @@
 
 namespace Drupal\watchdog_watchdog;
 
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\State\State;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\watchdog_watchdog\Utilities\DependencyInjectionTrait;
@@ -59,6 +60,7 @@ class WWatchdog {
    * Testable implementation of hook_requirements().
    */
   public function hookRequirements() : array {
+    $severity = $this->lastEvent()->requirementsSeverity();
     $requirements['watchdog_watchdog'] = [
       'title' => $this->t('Watchdog Watchdog first reported error'),
       'value' => $this->lastEvent()->report() ? $this->t('An error has been intercepted') : $this->t('No error has been intercepted'),
@@ -66,7 +68,8 @@ class WWatchdog {
         '#type' => 'markup',
         '#markup' => $this->t('If any error occurs during operation of your site, it will be reported here. Further errors are not reported. You can reset watchdog_watchdog by running drush ev "watchdog_watchdog()->reset();"') . ' ' . $this->lastEvent()->requirementsValue(),
       ],
-      'severity' => $this->lastEvent()->requirementsSeverity(),
+      // Drupal 12 requires an enum, which does not exist before Drupal 11.2.
+      'severity' => enum_exists(RequirementSeverity::class) ? RequirementSeverity::from($severity) : $severity,
     ];
 
     return $requirements;
@@ -145,7 +148,11 @@ class WWatchdog {
    *   An event to log.
    */
   public function trip(WWatchdogEventInterface $event) {
-    $this->state->set('watchdog_watchdog_last_event', $event->encode());
+    $this->state->setMultiple([
+      'watchdog_watchdog_last_event' => $event->encode(),
+      // Once tripped, further events are ignored until ::reset() is called.
+      'watchdog_watchdog_tripped' => $event->report(),
+    ]);
   }
 
   /**
